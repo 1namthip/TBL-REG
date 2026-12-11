@@ -1,0 +1,19 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "TBL REG Backend API Server - Academic and Schedule Management",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "tbl",
+    "backend",
+    "schedule",
+    "api"
+  ],
+  "author": "TBL REG Team",
+  "license": "ISC"
+}

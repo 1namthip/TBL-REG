@@ -1,0 +1,20 @@
+import json
+
+log_path = r"C:\Users\narmthip yuangram\.gemini\antigravity\brain\52c00f7d-50f4-4c21-a359-d15836aea5b1\.system_generated\logs\transcript_full.jsonl"
+
+with open(log_path, 'r', encoding='utf-8') as f:
+    for line in f:
+        if 'const INITIAL_SCHEDULE = [' in line:
+            data = json.loads(line)
+            idx = data.get('step_index')
+            for tc in data.get('tool_calls', []):
+                for k, v in tc.get('args', {}).items():
+                    if isinstance(v, str) and 'const INITIAL_SCHEDULE = [' in v:
+                        print(f"Step {idx} arg {k}: len={len(v)}")
+                        p1 = v.find("const INITIAL_SCHEDULE = [")
+                        print("  p1:", p1)
+                        if 'DT-301' in v:
+                            print("  Has DT-301!")
+                            # Let's save this v
+                            with open(f'sched_candidate_{idx}.txt', 'w', encoding='utf-8') as out:
+                                out.write(v)

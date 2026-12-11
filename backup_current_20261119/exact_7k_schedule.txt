@@ -1,0 +1,288 @@
+const INITIAL_SCHEDULE = [
+  // -------------------------------------------------------------
+  // MONDAY: Includes class starting at midday (12:00) through afternoon!
+  // -------------------------------------------------------------
+  {
+    id: 'SCH-01',
+    day: 'จันทร์',
+    dayEn: 'Monday',
+    dayIndex: 1,
+    timeSlot: 'morning', // 09:00 - 12:00
+    code: 'DT-301',
+    name: 'ทันตกรรมหัตถการพื้นฐาน',
+    sec: 'Sec 1',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ดร.A123',
+    room: 'ห้อง DT-LAB 2',
+    time: '09:00–12:00 น.',
+    startTime: '09:00',
+    endTime: '12:00',
+    hasSlides: true,
+    slideUrl: 'DT301-Lec01-Intro.pdf',
+    status: 'scheduled',
+    capacity: 45,
+    enrolled: 42
+  },
+  {
+    id: 'SCH-01B',
+    day: 'จันทร์',
+    dayEn: 'Monday',
+    dayIndex: 1,
+    timeSlot: 'afternoon', // คาบเริ่มเที่ยง (12:00) ไปจนถึงบ่ายแก่/เย็น!
+    code: 'DT-302',
+    name: 'ปฏิบัติการทันตกรรมประดิษฐ์บูรณาการ',
+    sec: 'Sec 1',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ดร.A123',
+    room: 'ห้อง DT-LAB 2',
+    time: '12:00–16:30 น.',
+    startTime: '12:00',
+    endTime: '16:30',
+    isMiddaySpan: true, // Special indicator: starts at lunch through late afternoon
+    hasSlides: true,
+    slideUrl: 'DT302-IntegratedClinicalLab.pdf',
+    status: 'scheduled',
+    capacity: 35,
+    enrolled: 34
+  },
+  {
+    id: 'EMPTY-01C',
+    day: 'จันทร์',
+    dayEn: 'Monday',
+    dayIndex: 1,
+    timeSlot: 'evening',
+    isEmpty: true,
+    emptyNote: 'ไม่มีคาบเรียนนอกเวลา (ช่วงค่ำ)'
+  },
+
+  // -------------------------------------------------------------
+  // TUESDAY: Includes Evening Class (17:00 - 20:00 น. / 5 โมงเย็นถึง 2 ทุ่ม!)
+  // -------------------------------------------------------------
+  {
+    id: 'SCH-02',
+    day: 'อังคาร',
+    dayEn: 'Tuesday',
+    dayIndex: 2,
+    timeSlot: 'morning',
+    code: 'DT-412',
+    name: 'ทันตกรรมประดิษฐ์ขั้นสูง',
+    sec: 'Sec 1',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ดร. A256',
+    room: 'ห้อง DT-LAB 1',
+    time: '09:00–12:00 น.',
+    startTime: '09:00',
+    endTime: '12:00',
+    hasSlides: false,
+    status: 'scheduled',
+    capacity: 40,
+    enrolled: 38
+  },
+  {
+    id: 'SCH-03',
+    day: 'อังคาร',
+    dayEn: 'Tuesday',
+    dayIndex: 2,
+    timeSlot: 'afternoon',
+    code: 'IT-204',
+    name: 'การวิเคราะห์และออกแบบระบบ',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'อ.A035',
+    room: 'ห้อง IT-302',
+    time: '13:00–16:00 น.',
+    startTime: '13:00',
+    endTime: '16:00',
+    hasSlides: true,
+    slideUrl: 'IT204-SystemAnalysis-Ch3.pdf',
+    status: 'scheduled',
+    capacity: 60,
+    enrolled: 56
+  },
+  {
+    id: 'SCH-03C',
+    day: 'อังคาร',
+    dayEn: 'Tuesday',
+    dayIndex: 2,
+    timeSlot: 'evening', // 17:00 - 20:00 น. (5 โมงเย็นถึง 2 ทุ่ม)
+    code: 'CP-401',
+    name: 'ปัญญาประดิษฐ์และวิทยาการข้อมูล',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'ดร.A369',
+    room: 'ห้อง COM-LAB 4',
+    time: '17:00–20:00 น.',
+    startTime: '17:00',
+    endTime: '20:00',
+    isEvening: true, // Special indicator: Evening session (หลัง 17:00 น.)
+    hasSlides: true,
+    slideUrl: 'CP401-AI-DeepLearning.pdf',
+    status: 'scheduled',
+    capacity: 45,
+    enrolled: 41
+  },
+
+  // -------------------------------------------------------------
+  // WEDNESDAY
+  // -------------------------------------------------------------
+  {
+    id: 'EMPTY-02',
+    day: 'พุธ',
+    dayEn: 'Wednesday',
+    dayIndex: 3,
+    timeSlot: 'morning',
+    isEmpty: true,
+    emptyNote: 'ช่วงเตรียมงานภาคปฏิบัติ'
+  },
+  {
+    id: 'SCH-04',
+    day: 'พุธ',
+    dayEn: 'Wednesday',
+    dayIndex: 3,
+    timeSlot: 'afternoon',
+    code: 'SC-101',
+    name: 'เคมีทั่วไป 1',
+    sec: 'Sec 2',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ผู้สอน A01',
+    room: 'ห้อง SC-LAB 1',
+    time: '13:00–16:00 น.',
+    startTime: '13:00',
+    endTime: '16:00',
+    hasSlides: false,
+    status: 'scheduled',
+    capacity: 50,
+    enrolled: 47
+  },
+  {
+    id: 'EMPTY-02C',
+    day: 'พุธ',
+    dayEn: 'Wednesday',
+    dayIndex: 3,
+    timeSlot: 'evening',
+    isEmpty: true,
+    emptyNote: 'ไม่มีคาบเรียนนอกเวลา (ช่วงค่ำ)'
+  },
+
+  // -------------------------------------------------------------
+  // THURSDAY: Includes Evening Seminar (17:30 - 20:30 น.)
+  // -------------------------------------------------------------
+  {
+    id: 'SCH-05',
+    day: 'พฤหัส',
+    dayEn: 'Thursday',
+    dayIndex: 4,
+    timeSlot: 'morning',
+    code: 'CP-212',
+    name: 'การเขียนโปรแกรมเชิงวัตถุ',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'ดร.A369',
+    room: 'ห้อง COM-LAB 4',
+    time: '09:00–12:00 น.',
+    startTime: '09:00',
+    endTime: '12:00',
+    hasSlides: true,
+    slideUrl: 'CP212-OOP-DesignPatterns.pdf',
+    status: 'scheduled',
+    capacity: 50,
+    enrolled: 49
+  },
+  {
+    id: 'SCH-06',
+    day: 'พฤหัส',
+    dayEn: 'Thursday',
+    dayIndex: 4,
+    timeSlot: 'afternoon',
+    code: 'BA-108',
+    name: 'การจัดการธุรกิจและนวัตกรรม',
+    sec: 'Sec 1',
+    category: 'บริหารธุรกิจ & Logistics',
+    instructor: 'ดร.A265',
+    room: 'ห้อง BA-105',
+    time: '13:00–16:00 น.',
+    startTime: '13:00',
+    endTime: '16:00',
+    hasSlides: false,
+    status: 'scheduled',
+    capacity: 70,
+    enrolled: 64
+  },
+  {
+    id: 'SCH-06C',
+    day: 'พฤหัส',
+    dayEn: 'Thursday',
+    dayIndex: 4,
+    timeSlot: 'evening', // สัมมนาภาคค่ำ 17:30 - 20:30 น.
+    code: 'BA-390',
+    name: 'สัมมนาการบริหารและกลยุทธ์องค์กร',
+    sec: 'Sec 1',
+    category: 'บริหารธุรกิจ & Logistics',
+    instructor: 'ดร.A265',
+    room: 'ห้อง BA-105',
+    time: '17:30–20:30 น.',
+    startTime: '17:30',
+    endTime: '20:30',
+    isEvening: true,
+    hasSlides: true,
+    slideUrl: 'BA390-ExecutiveStrategy.pdf',
+    status: 'scheduled',
+    capacity: 40,
+    enrolled: 38
+  },
+
+  // -------------------------------------------------------------
+  // FRIDAY
+  // -------------------------------------------------------------
+  {
+    id: 'SCH-07',
+    day: 'ศุกร์',
+    dayEn: 'Friday',
+    dayIndex: 5,
+    timeSlot: 'morning',
+    code: 'CP-215',
+    name: 'โครงสร้างข้อมูลและอัลกอริทึม',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'ผู้สอน A02',
+    room: 'ห้อง IT-401',
+    time: '09:00–12:00 น.',
+    startTime: '09:00',
+    endTime: '12:00',
+    hasSlides: true,
+    slideUrl: 'CP215-DataStructures-Tree-Graph.pdf',
+    status: 'scheduled',
+    capacity: 55,
+    enrolled: 52
+  },
+  {
+    id: 'SCH-08',
+    day: 'ศุกร์',
+    dayEn: 'Friday',
+    dayIndex: 5,
+    timeSlot: 'afternoon',
+    code: 'CP-320',
+    name: 'ระบบจัดการฐานข้อมูล',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'อ.A025',
+    room: 'ห้อง COM-LAB 2',
+    time: '13:00–16:00 น.',
+    startTime: '13:00',
+    endTime: '16:00',
+    hasSlides: false,
+    status: 'cancelled',
+    capacity: 55,
+    enrolled: 51,
+    cancelReason: 'ผู้สอนติดราชการสัมมนาระดับนานาชาติ (เปิดเรียนชดเชยภายหลัง)'
+  },
+  {
+    id: 'EMPTY-04C',
+    day: 'ศุกร์',
+    dayEn: 'Friday',
+    dayIndex: 5,
+    timeSlot: 'evening',
+    isEmpty: true,
+    emptyNote: 'ไม่มีคาบเรียนนอกเวลา (ช่วงค่ำ)'
+  }
+];

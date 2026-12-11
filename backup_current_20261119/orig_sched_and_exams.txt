@@ -1,0 +1,7 @@
+const INITIAL_SCHEDULE = [' in line and 'DT-301' in line:
+            data = json.loads(line)
+            idx = data.get('step_index')
+            print(f"Step {idx}: type={data.get('type')}")
+            # check content
+            c = data.get('content', '')
+            if 'const INITIAL_SCHEDULE = [' in c and '

@@ -1,0 +1,18 @@
+const fs = require('fs');
+
+const filePath = 'frontend/src/components/AdminSchedule.jsx';
+let content = fs.readFileSync(filePath, 'utf8');
+
+// Target badge block regex:
+const badgeRegex = /\s*\{\/\* Badge จำนวนวิชา \*\/\}[\s\S]*?<\/span>/g;
+
+content = content.replace(badgeRegex, '');
+
+// Also adjust title="ไปดูตารางสอบ (5 รายวิชา)" to title="ไปดูตารางสอบ"
+content = content.replace(/title="ไปดูตารางสอบ \(5 รายวิชา\)"/g, 'title="ไปดูตารางสอบ"');
+
+// Ensure gap is gap-2 between text and arrow
+content = content.replace(/className=\{`flex items-center gap-2\.5 px-4 py-2 rounded-\[12px\]/g, 'className={`flex items-center gap-2 px-4 py-2 rounded-[12px]');
+
+fs.writeFileSync(filePath, content, 'utf8');
+console.log('SUCCESSFULLY_REMOVED_BADGE');

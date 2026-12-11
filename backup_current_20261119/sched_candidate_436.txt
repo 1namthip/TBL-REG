@@ -1,0 +1,1661 @@
+import React, { useState, useMemo } from 'react';
+import {
+  Layers,
+  LayoutDashboard,
+  Database,
+  Users,
+  BookOpen,
+  CalendarDays,
+  Newspaper,
+  GraduationCap,
+  ClipboardCheck,
+  Award,
+  CheckCircle2,
+  Briefcase,
+  Bell,
+  BarChart3,
+  FileSpreadsheet,
+  ShieldCheck,
+  History,
+  FileText,
+  Settings,
+  LogOut,
+  Search,
+  Printer,
+  Plus,
+  Clock,
+  Calendar,
+  ChevronDown,
+  ChevronRight,
+  Filter,
+  Check,
+  X,
+  RotateCcw,
+  Edit3,
+  ExternalLink,
+  Download,
+  AlertCircle,
+  Sparkles,
+  Info,
+  MapPin,
+  Building2,
+  Eye,
+  FileUp,
+  FileX,
+  HelpCircle,
+  Maximize2,
+  Minimize2,
+  Menu,
+  SlidersHorizontal,
+  Home,
+  CheckCircle,
+  Flame,
+  ArrowRight
+} from 'lucide-react';
+
+// Initial Mock Schedule Data matching exact screenshot media_1794471598164_0472cdc5.png
+const INITIAL_SCHEDULE = [
+  // Monday
+  {
+    id: 'SCH-01',
+    day: 'จันทร์',
+    dayEn: 'Monday',
+    dayIndex: 1,
+    dayColor: '#eab308', // Amber/Yellow
+    timeSlot: 'morning', // 09:00 - 12:00
+    code: 'DT-301',
+    name: 'ทันตกรรมหัตถการพื้นฐาน',
+    sec: 'Sec 1',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ดร.A123',
+    room: 'ห้อง DT-LAB 2',
+    time: '09:00–12:00 น.',
+    hasSlides: true,
+    slideUrl: 'DT301-Lec01-Intro.pdf',
+    status: 'scheduled', // 'scheduled' (ตามกำหนด), 'cancelled' (ยกเลิกการสอน)
+    capacity: 45,
+    enrolled: 42
+  },
+  {
+    id: 'EMPTY-01',
+    day: 'จันทร์',
+    dayEn: 'Monday',
+    dayIndex: 1,
+    timeSlot: 'afternoon',
+    isEmpty: true,
+    emptyNote: 'ไม่มีการเรียนการสอน (ช่วงค้นคว้าอิสระ)'
+  },
+
+  // Tuesday
+  {
+    id: 'SCH-02',
+    day: 'อังคาร',
+    dayEn: 'Tuesday',
+    dayIndex: 2,
+    dayColor: '#ec4899', // Pink
+    timeSlot: 'morning',
+    code: 'DT-412',
+    name: 'ทันตกรรมประดิษฐ์ขั้นสูง',
+    sec: 'Sec 1',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ดร. A256',
+    room: 'ห้อง DT-LAB 1',
+    time: '09:00–12:00 น.',
+    hasSlides: false,
+    status: 'scheduled',
+    capacity: 40,
+    enrolled: 38
+  },
+  {
+    id: 'SCH-03',
+    day: 'อังคาร',
+    dayEn: 'Tuesday',
+    dayIndex: 2,
+    dayColor: '#ec4899',
+    timeSlot: 'afternoon',
+    code: 'IT-204',
+    name: 'การวิเคราะห์และออกแบบระบบ',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'อ.A035',
+    room: 'ห้อง IT-302',
+    time: '13:00–16:00 น.',
+    hasSlides: true,
+    slideUrl: 'IT204-SystemAnalysis-Ch3.pdf',
+    status: 'scheduled',
+    capacity: 60,
+    enrolled: 56
+  },
+
+  // Wednesday
+  {
+    id: 'EMPTY-02',
+    day: 'พุธ',
+    dayEn: 'Wednesday',
+    dayIndex: 3,
+    timeSlot: 'morning',
+    isEmpty: true,
+    emptyNote: 'ช่วงเตรียมงานภาคปฏิบัติ'
+  },
+  {
+    id: 'SCH-04',
+    day: 'พุธ',
+    dayEn: 'Wednesday',
+    dayIndex: 3,
+    dayColor: '#10b981', // Green
+    timeSlot: 'afternoon',
+    code: 'SC-101',
+    name: 'เคมีทั่วไป 1',
+    sec: 'Sec 2',
+    category: 'ทันตกรรม / วิทยาศาสตร์',
+    instructor: 'ผู้สอน A01',
+    room: 'ห้อง SC-LAB 1',
+    time: '13:00–16:00 น.',
+    hasSlides: false,
+    status: 'scheduled',
+    capacity: 50,
+    enrolled: 47
+  },
+
+  // Thursday
+  {
+    id: 'SCH-05',
+    day: 'พฤหัส',
+    dayEn: 'Thursday',
+    dayIndex: 4,
+    dayColor: '#f97316', // Orange
+    timeSlot: 'morning',
+    code: 'CP-212',
+    name: 'การเขียนโปรแกรมเชิงวัตถุ',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'ดร.A369',
+    room: 'ห้อง COM-LAB 4',
+    time: '09:00–12:00 น.',
+    hasSlides: true,
+    slideUrl: 'CP212-OOP-DesignPatterns.pdf',
+    status: 'scheduled',
+    capacity: 50,
+    enrolled: 49
+  },
+  {
+    id: 'SCH-06',
+    day: 'พฤหัส',
+    dayEn: 'Thursday',
+    dayIndex: 4,
+    dayColor: '#f97316',
+    timeSlot: 'afternoon',
+    code: 'BA-108',
+    name: 'การจัดการธุรกิจและนวัตกรรม',
+    sec: 'Sec 1',
+    category: 'บริหารธุรกิจ & Logistics',
+    instructor: 'ดร.A265',
+    room: 'ห้อง BA-105',
+    time: '13:00–16:00 น.',
+    hasSlides: false,
+    status: 'scheduled',
+    capacity: 70,
+    enrolled: 64
+  },
+
+  // Friday
+  {
+    id: 'SCH-07',
+    day: 'ศุกร์',
+    dayEn: 'Friday',
+    dayIndex: 5,
+    dayColor: '#06b6d4', // Cyan
+    timeSlot: 'morning',
+    code: 'CP-215',
+    name: 'โครงสร้างข้อมูลและอัลกอริทึม',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'ผู้สอน A02',
+    room: 'ห้อง IT-401',
+    time: '09:00–12:00 น.',
+    hasSlides: true,
+    slideUrl: 'CP215-DataStructures-Tree-Graph.pdf',
+    status: 'scheduled',
+    capacity: 55,
+    enrolled: 52
+  },
+  {
+    id: 'SCH-08',
+    day: 'ศุกร์',
+    dayEn: 'Friday',
+    dayIndex: 5,
+    dayColor: '#06b6d4',
+    timeSlot: 'afternoon',
+    code: 'CP-320',
+    name: 'ระบบจัดการฐานข้อมูล',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: 'อ.A025',
+    room: 'ห้อง COM-LAB 2',
+    time: '13:00–16:00 น.',
+    hasSlides: false,
+    status: 'cancelled', // Notice cancelled in screenshot!
+    capacity: 55,
+    enrolled: 51,
+    cancelReason: 'ผู้สอนติดราชการสัมมนาระดับนานาชาติ (เปิดเรียนชดเชยภายหลัง)'
+  }
+];
+
+// Mock Exam Schedule Data for the "ตารางสอบ" Tab
+const INITIAL_EXAMS = [
+  {
+    id: 'EXAM-01',
+    date: '28 พ.ย. 2568',
+    day: 'จันทร์',
+    time: '09:00 - 12:00 น.',
+    type: 'สอบกลางภาค (Midterm)',
+    code: 'DT-301',
+    name: 'ทันตกรรมหัตถการพื้นฐาน (Sec 1)',
+    room: 'ห้องสอบ DT-HALL 1',
+    seats: '42 ที่นั่ง (แถว A1-D10)',
+    proctor: 'ดร.A123, อ.A012',
+    status: 'ready'
+  },
+  {
+    id: 'EXAM-02',
+    date: '29 พ.ย. 2568',
+    day: 'อังคาร',
+    time: '13:00 - 16:00 น.',
+    type: 'สอบกลางภาค (Midterm)',
+    code: 'IT-204',
+    name: 'การวิเคราะห์และออกแบบระบบ (Sec 1)',
+    room: 'ห้องสอบ IT-302',
+    seats: '56 ที่นั่ง (แถว A1-F10)',
+    proctor: 'อ.A035, นพ.B041',
+    status: 'ready'
+  },
+  {
+    id: 'EXAM-03',
+    date: '1 ธ.ค. 2568',
+    day: 'พฤหัส',
+    time: '09:00 - 12:00 น.',
+    type: 'สอบปฏิบัติการ (Lab Exam)',
+    code: 'CP-212',
+    name: 'การเขียนโปรแกรมเชิงวัตถุ (Sec 1)',
+    room: 'ห้อง COM-LAB 4',
+    seats: '49 ที่นั่ง (เครื่อง 01-50)',
+    proctor: 'ดร.A369, ผู้ช่วย C01',
+    status: 'ready'
+  },
+  {
+    id: 'EXAM-04',
+    date: '2 ธ.ค. 2568',
+    day: 'ศุกร์',
+    time: '09:00 - 12:00 น.',
+    type: 'สอบกลางภาค (Midterm)',
+    code: 'CP-215',
+    name: 'โครงสร้างข้อมูลและอัลกอริทึม (Sec 1)',
+    room: 'ห้อง IT-401',
+    seats: '52 ที่นั่ง (แถว A1-E11)',
+    proctor: 'ผู้สอน A02, ดร.A256',
+    status: 'ready'
+  }
+];
+
+export default function AdminSchedule({ onNavigateToEmployee, onLogout }) {
+  // Navigation & UI States
+  const [activeTab, setActiveTab] = useState('classes'); // 'classes' (ตารางเรียน) or 'exams' (ตารางสอบ)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [activeMenu, setActiveMenu] = useState('manage-schedule'); // matches 'จัดการตารางสอน / ตารางสอบ'
+  const [semester, setSemester] = useState('ภาค 1/2568');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  
+  // Data States
+  const [schedules, setSchedules] = useState(INITIAL_SCHEDULE);
+  const [exams, setExams] = useState(INITIAL_EXAMS);
+
+  // Modals
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+  const [isSlideModalOpen, setIsSlideModalOpen] = useState(false);
+  const [selectedSlideItem, setSelectedSlideItem] = useState(null);
+  const [toastMessage, setToastMessage] = useState(null);
+
+  // Form State for Add / Edit Schedule
+  const [formData, setFormData] = useState({
+    day: 'จันทร์',
+    timeSlot: 'morning',
+    code: '',
+    name: '',
+    sec: 'Sec 1',
+    category: 'เทคโนโลยีสารสนเทศ IT',
+    instructor: '',
+    room: '',
+    hasSlides: true,
+    capacity: 50
+  });
+
+  // Toast Helper
+  const showToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 3500);
+  };
+
+  // Toggle Subject Status: Cancel or Restore
+  const handleToggleStatus = (id) => {
+    setSchedules((prev) =>
+      prev.map((item) => {
+        if (item.id === id) {
+          const newStatus = item.status === 'scheduled' ? 'cancelled' : 'scheduled';
+          showToast(
+            newStatus === 'cancelled'
+              ? `ยกเลิกการสอน ${item.code} ${item.name} เรียบร้อยแล้ว`
+              : `คืนสถานะการสอน ${item.code} ${item.name} ตามกำหนดปกติแล้ว`
+          );
+          return {
+            ...item,
+            status: newStatus,
+            cancelReason: newStatus === 'cancelled' ? 'ปรับเปลี่ยนตามคำขอของผู้สอน' : undefined
+          };
+        }
+        return item;
+      })
+    );
+  };
+
+  // Open Slide Preview Modal
+  const handleViewSlide = (item) => {
+    setSelectedSlideItem(item);
+    setIsSlideModalOpen(true);
+  };
+
+  // Open Add Modal with prefilled slot if clicked from empty row
+  const handleOpenAddForSlot = (day, timeSlot) => {
+    setFormData({
+      day,
+      timeSlot,
+      code: '',
+      name: '',
+      sec: 'Sec 1',
+      category: 'เทคโนโลยีสารสนเทศ IT',
+      instructor: '',
+      room: '',
+      hasSlides: true,
+      capacity: 50
+    });
+    setIsAddModalOpen(true);
+  };
+
+  // Save New Schedule
+  const handleSaveSchedule = (e) => {
+    e.preventDefault();
+    if (!formData.code || !formData.name || !formData.instructor || !formData.room) {
+      alert('กรุณากรอกข้อมูลรหัสวิชา, ชื่อวิชา, ผู้สอน และห้องเรียนให้ครบถ้วน');
+      return;
+    }
+
+    const dayColorMap = {
+      จันทร์: '#eab308',
+      อังคาร: '#ec4899',
+      พุธ: '#10b981',
+      พฤหัส: '#f97316',
+      ศุกร์: '#06b6d4'
+    };
+
+    const newScheduleItem = {
+      id: `SCH-${Date.now().toString().slice(-4)}`,
+      day: formData.day,
+      dayEn: formData.day === 'จันทร์' ? 'Monday' : formData.day === 'อังคาร' ? 'Tuesday' : formData.day === 'พุธ' ? 'Wednesday' : formData.day === 'พฤหัส' ? 'Thursday' : 'Friday',
+      dayIndex: formData.day === 'จันทร์' ? 1 : formData.day === 'อังคาร' ? 2 : formData.day === 'พุธ' ? 3 : formData.day === 'พฤหัส' ? 4 : 5,
+      dayColor: dayColorMap[formData.day] || '#3b82f6',
+      timeSlot: formData.timeSlot,
+      code: formData.code.toUpperCase(),
+      name: formData.name,
+      sec: formData.sec || 'Sec 1',
+      category: formData.category,
+      instructor: formData.instructor,
+      room: formData.room,
+      time: formData.timeSlot === 'morning' ? '09:00–12:00 น.' : '13:00–16:00 น.',
+      hasSlides: formData.hasSlides,
+      slideUrl: formData.hasSlides ? `${formData.code.toUpperCase()}-Material.pdf` : null,
+      status: 'scheduled',
+      capacity: Number(formData.capacity) || 50,
+      enrolled: 0
+    };
+
+    // Remove empty placeholder for this day & slot if exists, and replace
+    setSchedules((prev) => {
+      const filtered = prev.filter(
+        (it) => !(it.day === formData.day && it.timeSlot === formData.timeSlot)
+      );
+      return [...filtered, newScheduleItem];
+    });
+
+    setIsAddModalOpen(false);
+    showToast(`เพิ่มคาบเรียน ${newScheduleItem.code} ${newScheduleItem.name} ลงในตารางแล้ว`);
+  };
+
+  // Days list for structured row rendering
+  const DAYS = [
+    { name: 'จันทร์', en: 'Monday', color: 'bg-amber-500', text: 'text-amber-700', badge: 'bg-amber-50 border-amber-200' },
+    { name: 'อังคาร', en: 'Tuesday', color: 'bg-pink-500', text: 'text-pink-700', badge: 'bg-pink-50 border-pink-200' },
+    { name: 'พุธ', en: 'Wednesday', color: 'bg-emerald-500', text: 'text-emerald-700', badge: 'bg-emerald-50 border-emerald-200' },
+    { name: 'พฤหัส', en: 'Thursday', color: 'bg-orange-500', text: 'text-orange-700', badge: 'bg-orange-50 border-orange-200' },
+    { name: 'ศุกร์', en: 'Friday', color: 'bg-cyan-500', text: 'text-cyan-700', badge: 'bg-cyan-50 border-cyan-200' }
+  ];
+
+  // Filtered schedules for counts and statistics
+  const activeCourses = useMemo(() => {
+    return schedules.filter((s) => !s.isEmpty);
+  }, [schedules]);
+
+  const scheduledCount = useMemo(() => {
+    return activeCourses.filter((s) => s.status === 'scheduled').length;
+  }, [activeCourses]);
+
+  const cancelledCount = useMemo(() => {
+    return activeCourses.filter((s) => s.status === 'cancelled').length;
+  }, [activeCourses]);
+
+  const uniqueRooms = useMemo(() => {
+    return new Set(activeCourses.map((s) => s.room)).size;
+  }, [activeCourses]);
+
+  const uniqueInstructors = useMemo(() => {
+    return new Set(activeCourses.map((s) => s.instructor)).size;
+  }, [activeCourses]);
+
+  // Quick search filter
+  const matchesSearch = (item) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    if (item.isEmpty) return false;
+    return (
+      item.code.toLowerCase().includes(q) ||
+      item.name.toLowerCase().includes(q) ||
+      item.instructor.toLowerCase().includes(q) ||
+      item.room.toLowerCase().includes(q) ||
+      item.day.toLowerCase().includes(q)
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f4f7fb] text-slate-800 flex flex-col font-sans antialiased selection:bg-blue-600 selection:text-white">
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 animate-in slide-in-from-bottom-5 duration-300">
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+          <p className="text-sm font-medium">{toastMessage}</p>
+          <button
+            onClick={() => setToastMessage(null)}
+            className="ml-2 text-slate-400 hover:text-white transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Main Layout Container */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* ========================================================= */}
+        {/* LEFT SIDEBAR: DARK NAVY (TBL REG ADMIN WORKSPACE)         */}
+        {/* ========================================================= */}
+        <aside
+          className={`bg-[#071b3a] border-r border-[#0e2a58] text-slate-300 flex flex-col flex-shrink-0 transition-all duration-300 relative z-30 ${
+            sidebarCollapsed ? 'w-20' : 'w-72'
+          }`}
+        >
+          {/* Logo Header */}
+          <div className="h-18 px-5 flex items-center justify-between border-b border-[#0e2a58]">
+            <div className="flex items-center gap-3 overflow-hidden">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 flex-shrink-0">
+                <Layers className="w-5 h-5" />
+              </div>
+              {!sidebarCollapsed && (
+                <div className="leading-tight">
+                  <div className="font-bold text-lg tracking-wide text-white flex items-center gap-1.5">
+                    TBL REG
+                    <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/20">
+                      Admin
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-semibold tracking-wider text-blue-300/70 uppercase">
+                    Admin Workspace
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Collapse toggle */}
+            <button
+              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+              title={sidebarCollapsed ? 'ขยายแถบเมนู' : 'ย่อแถบเมนู'}
+              className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors hidden lg:block"
+            >
+              {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronRight className="w-4 h-4 rotate-180" />}
+            </button>
+          </div>
+
+          {/* Navigation Items */}
+          <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6 custom-scrollbar text-sm">
+            {/* 1. ภาพรวมระบบ */}
+            <div>
+              <button
+                onClick={() => setActiveMenu('overview')}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                  activeMenu === 'overview'
+                    ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <LayoutDashboard className="w-4 h-4 flex-shrink-0 text-slate-300" />
+                {!sidebarCollapsed && <span>ภาพรวมระบบ</span>}
+              </button>
+            </div>
+
+            {/* 2. จัดการข้อมูล (Data Management) */}
+            <div>
+              {!sidebarCollapsed && (
+                <div className="px-3.5 pb-2 text-[11px] font-bold text-slate-400/90 uppercase tracking-wider flex items-center gap-2">
+                  <Database className="w-3.5 h-3.5 text-blue-400" />
+                  จัดการข้อมูล
+                </div>
+              )}
+              <div className="space-y-1">
+                <button
+                  onClick={() => setActiveMenu('manage-employees')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-employees'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Users className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการข้อมูลพนักงาน</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('manage-courses')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-courses'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการวิชาที่เปิดสอน / สอบ</span>}
+                </button>
+
+                {/* ACTIVE ITEM IN SCREENSHOT: จัดการตารางสอน / ตารางสอบ */}
+                <button
+                  onClick={() => setActiveMenu('manage-schedule')}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-schedule'
+                      ? 'bg-[#1264f5] text-white font-medium shadow-lg shadow-blue-600/30 ring-1 ring-white/20'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <CalendarDays className="w-4 h-4 flex-shrink-0 text-white" />
+                    {!sidebarCollapsed && <span className="font-semibold text-white">จัดการตารางสอน / ตารางสอบ</span>}
+                  </div>
+                  {!sidebarCollapsed && (
+                    <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
+                  )}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('manage-news')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-news'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Newspaper className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการข่าวสาร</span>}
+                </button>
+              </div>
+            </div>
+
+            {/* 3. จัดการการเรียนรู้ (Learning Management) */}
+            <div>
+              {!sidebarCollapsed && (
+                <div className="px-3.5 pb-2 text-[11px] font-bold text-slate-400/90 uppercase tracking-wider flex items-center gap-2">
+                  <GraduationCap className="w-3.5 h-3.5 text-cyan-400" />
+                  จัดการการเรียนรู้
+                </div>
+              )}
+              <div className="space-y-1">
+                <button
+                  onClick={() => setActiveMenu('manage-reg')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-reg'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <ClipboardCheck className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการการลงทะเบียน</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('manage-grades')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-grades'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Award className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการผลการเรียน</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('manage-training')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-training'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการสถานะอบรม</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('manage-projects')}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'manage-projects'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Briefcase className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการผลงาน / โครงงาน</span>}
+                </button>
+              </div>
+            </div>
+
+            {/* 4. จัดการการแจ้งเตือน */}
+            <div>
+              {!sidebarCollapsed && (
+                <div className="px-3.5 pb-2 text-[11px] font-bold text-slate-400/90 uppercase tracking-wider flex items-center gap-2">
+                  <Bell className="w-3.5 h-3.5 text-amber-400" />
+                  จัดการการแจ้งเตือน
+                </div>
+              )}
+              <div className="space-y-1">
+                <button
+                  onClick={() => setActiveMenu('notifications')}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all ${
+                    activeMenu === 'notifications'
+                      ? 'bg-blue-600 text-white font-medium shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Bell className="w-4 h-4 flex-shrink-0" />
+                    {!sidebarCollapsed && <span>รายการแจ้งเตือน</span>}
+                  </div>
+                  {!sidebarCollapsed && (
+                    <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-500/30 text-blue-200">
+                      0
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* 5. รายงานและระบบ (System & Reports) */}
+            <div>
+              {!sidebarCollapsed && (
+                <div className="px-3.5 pb-2 text-[11px] font-bold text-slate-400/90 uppercase tracking-wider flex items-center gap-2">
+                  <BarChart3 className="w-3.5 h-3.5 text-indigo-400" />
+                  รายงานและระบบ
+                </div>
+              )}
+              <div className="space-y-1">
+                <button
+                  onClick={() => setActiveMenu('reports')}
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                >
+                  <FileSpreadsheet className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>รายงานและส่งออกข้อมูล</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('users-permissions')}
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                >
+                  <ShieldCheck className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการผู้ใช้และสิทธิ์</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('audit-log')}
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                >
+                  <History className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>ประวัติการใช้งานระบบ</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('terms')}
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                >
+                  <FileText className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>จัดการข้อตกลงและเงื่อนไข</span>}
+                </button>
+
+                <button
+                  onClick={() => setActiveMenu('settings')}
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                >
+                  <Settings className="w-4 h-4 flex-shrink-0" />
+                  {!sidebarCollapsed && <span>ตั้งค่าระบบ</span>}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar Footer */}
+          <div className="p-3 border-t border-[#0e2a58] space-y-2">
+            {/* Quick Switch to Employee Portal */}
+            {onNavigateToEmployee && !sidebarCollapsed && (
+              <button
+                onClick={onNavigateToEmployee}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-700/50 to-indigo-700/50 hover:from-blue-600 hover:to-indigo-600 text-white text-xs font-semibold border border-blue-400/30 transition-all shadow-sm"
+              >
+                <span>สลับไปหน้าพนักงาน (Portal)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            {/* Logout button */}
+            <button
+              onClick={onLogout}
+              className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors text-sm"
+            >
+              <LogOut className="w-4 h-4 text-slate-400" />
+              {!sidebarCollapsed && <span>ออกจากระบบ</span>}
+            </button>
+
+            {/* System Status Indicator */}
+            {!sidebarCollapsed && (
+              <div className="pt-2 px-3 flex items-center gap-2 text-[11px] text-slate-400 border-t border-[#0e2a58]/60">
+              
+              </div>
+            )}
+          </div>
+        </aside>
+
+        {/* ========================================================= */}
+        {/* MAIN BODY AREA                                            */}
+        {/* ========================================================= */}
+        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+          {/* Top Bar / Header */}
+          <header className="h-18 bg-white border-b border-slate-200/90 px-6 flex items-center justify-between sticky top-0 z-20 shadow-xs">
+            {/* Left: Breadcrumbs */}
+            <div className="flex items-center gap-2.5 text-sm text-slate-500">
+              <div className="flex items-center gap-1.5 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <Home className="w-4 h-4 text-slate-400" />
+                <span className="font-medium text-slate-600">ผู้ดูแลระบบ</span>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+              <span className="font-semibold text-slate-800">
+                {activeTab === 'classes' ? 'จัดการตารางสอน / ตารางสอบ' : 'จัดการตารางสอบกลางภาค-ปลายภาค'}
+              </span>
+            </div>
+
+            {/* Middle: Universal Search Bar */}
+            <div className="hidden md:flex items-center flex-1 max-w-md mx-6">
+              <div className="relative w-full">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="ค้นหาข้อมูลในระบบ... (วิชา, ผู้สอน, ห้องเรียน)"
+                  className="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-sm text-slate-800 pl-10 pr-16 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-slate-400"
+                />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200 shadow-2xs">
+                  Ctrl K
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Notifications, Portal Switcher, and Admin Profile */}
+            <div className="flex items-center gap-3">
+              {/* Switch to Employee View button (header pill) */}
+              {onNavigateToEmployee && (
+                <button
+                  onClick={onNavigateToEmployee}
+                  className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100/80 text-blue-700 text-xs font-semibold border border-blue-200/60 transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>มุมมองพนักงาน</span>
+                </button>
+              )}
+
+              {/* Notification Bell */}
+              <button
+                onClick={() => showToast('ไม่มีการแจ้งเตือนใหม่ในขณะนี้')}
+                className="relative p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+                title="การแจ้งเตือน"
+              >
+                <Bell className="w-5 h-5" />
+                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-300 text-[10px] font-bold text-slate-600 flex items-center justify-center">
+                  0
+                </span>
+              </button>
+
+              <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block" />
+
+              {/* Admin Profile */}
+              <div className="flex items-center gap-3 pl-1">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-700 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                  ผร
+                </div>
+                <div className="hidden lg:block text-left leading-tight">
+                  <div className="text-sm font-semibold text-slate-800">
+                    ชื่อผู้ดูแลระบบ
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    ผู้ดูแลระบบ
+                  </div>
+                </div>
+                <ChevronDown className="w-4 h-4 text-slate-400" />
+              </div>
+            </div>
+          </header>
+
+          {/* Page Content Container */}
+          <main className="p-6 md:p-8 space-y-6 max-w-7xl w-full mx-auto">
+            {/* Top Title & Primary Actions */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+                  จัดการตารางเรียน
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 border border-blue-200/60">
+                    ภาคเรียนที่ 1/2568
+                  </span>
+                </h1>
+                <p className="text-xs md:text-sm text-slate-500 mt-1">
+                  วางแผน จัดสรรตารางสอน คาบปฏิบัติการ และกำหนดการสอบสำหรับบุคลากรประจำภาคเรียน
+                </p>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-3 flex-shrink-0">
+                {/* Print button */}
+                <button
+                  onClick={() => setIsPrintModalOpen(true)}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium shadow-xs hover:border-slate-400 transition-all active:scale-98"
+                >
+                  <Printer className="w-4 h-4 text-slate-500" />
+                  <span>พิมพ์ตารางสอน</span>
+                </button>
+
+                {/* Add Schedule Button */}
+                <button
+                  onClick={() => {
+                    setFormData({
+                      day: 'จันทร์',
+                      timeSlot: 'morning',
+                      code: '',
+                      name: '',
+                      sec: 'Sec 1',
+                      category: 'เทคโนโลยีสารสนเทศ IT',
+                      instructor: '',
+                      room: '',
+                      hasSlides: true,
+                      capacity: 50
+                    });
+                    setIsAddModalOpen(true);
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1264f5] hover:bg-blue-600 text-white text-sm font-semibold shadow-md shadow-blue-500/25 transition-all active:scale-98"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>จัดตารางเรียน</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Quick KPI Stats Summary Cards */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 border border-blue-100">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500 font-medium">รายวิชาทั้งหมด</div>
+                  <div className="text-lg font-bold text-slate-800">
+                    {activeCourses.length} <span className="text-xs font-normal text-slate-500">วิชา</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 border border-emerald-100">
+                  <CheckCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500 font-medium">ตามกำหนดการ</div>
+                  <div className="text-lg font-bold text-emerald-600">
+                    {scheduledCount} <span className="text-xs font-normal text-slate-500">วิชา</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0 border border-rose-100">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500 font-medium">ยกเลิกการสอน</div>
+                  <div className="text-lg font-bold text-rose-600">
+                    {cancelledCount} <span className="text-xs font-normal text-slate-500">วิชา</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 border border-purple-100">
+                  <Building2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500 font-medium">ห้องเรียนที่ใช้งาน</div>
+                  <div className="text-lg font-bold text-slate-800">
+                    {uniqueRooms} <span className="text-xs font-normal text-slate-500">ห้อง</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Subheader Info Banner (Exact replica of media_1794471598164_0472cdc5.png with modern polish) */}
+            <div className="bg-gradient-to-r from-blue-50/90 via-sky-50/70 to-indigo-50/60 border border-blue-200/70 rounded-2xl p-4 md:px-5 md:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                  <Calendar className="w-4 h-4" />
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-blue-900 text-sm md:text-base">
+                    ตารางเรียน ภาค 1/2568
+                  </span>
+                  <span className="text-blue-300">•</span>
+                  <span className="text-xs md:text-sm text-slate-600">
+                    ตารางสอนประจำสัปดาห์ จันทร์–ศุกร์
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold border border-blue-200/70 shadow-2xs">
+                  {activeCourses.length} รายวิชา
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white text-slate-700 text-xs font-semibold border border-slate-200/80 shadow-2xs">
+                  2 ช่วงเวลา / วัน
+                </span>
+              </div>
+            </div>
+
+            {/* Main Schedule Board Card */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+              {/* Card Header & View Switcher */}
+              <div className="px-5 py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                    <Clock className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h2 className="font-bold text-slate-800 text-base">
+                      ผังตารางสอนประจำสัปดาห์ (จันทร์ – ศุกร์)
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      คลิกที่คาบเรียนเพื่อจัดการสถานะ หรือคลิกพื้นที่ว่างเพื่อเพิ่มคาบเรียน
+                    </p>
+                  </div>
+                </div>
+
+                {/* View Switcher Tabs: [ตารางเรียน] | [ตารางสอบ] */}
+                <div className="inline-flex p-1 bg-slate-200/70 rounded-xl text-xs font-semibold text-slate-600 self-start sm:self-auto">
+                  <button
+                    onClick={() => setActiveTab('classes')}
+                    className={`px-4 py-1.5 rounded-lg transition-all ${
+                      activeTab === 'classes'
+                        ? 'bg-white text-blue-600 shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    ตารางเรียน
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('exams')}
+                    className={`px-4 py-1.5 rounded-lg transition-all ${
+                      activeTab === 'exams'
+                        ? 'bg-white text-blue-600 shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    ตารางสอบ
+                  </button>
+                </div>
+              </div>
+
+              {/* TAB 1: WEEKLY CLASS SCHEDULE (ผังตารางสอน) */}
+              {activeTab === 'classes' && (
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left min-w-[760px]">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-100/60 text-xs font-bold text-slate-600 tracking-wider">
+                        <th className="py-3 px-4 w-28 text-center uppercase">วัน</th>
+                        <th className="py-3 px-6 w-[45%] text-left">
+                          <div className="flex items-center gap-2 text-blue-800 font-bold">
+                            <span className="w-2 h-2 rounded-full bg-blue-500" />
+                            09:00 – 12:00 น. (ช่วงเช้า)
+                          </div>
+                        </th>
+                        <th className="py-3 px-6 w-[45%] text-left">
+                          <div className="flex items-center gap-2 text-indigo-800 font-bold">
+                            <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                            13:00 – 16:00 น. (ช่วงบ่าย)
+                          </div>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {DAYS.map((dayItem) => {
+                        // Find morning and afternoon slot items
+                        const morningItem = schedules.find(
+                          (s) => s.day === dayItem.name && s.timeSlot === 'morning'
+                        );
+                        const afternoonItem = schedules.find(
+                          (s) => s.day === dayItem.name && s.timeSlot === 'afternoon'
+                        );
+
+                        return (
+                          <tr
+                            key={dayItem.name}
+                            className="hover:bg-slate-50/60 transition-colors"
+                          >
+                            {/* Day Header Column */}
+                            <td className="py-4 px-4 align-top text-center border-r border-slate-100">
+                              <div className="inline-flex flex-col items-center justify-center p-2 rounded-xl bg-slate-50 border border-slate-200/80 w-20">
+                                <span className={`w-2 h-2 rounded-full mb-1.5 ${dayItem.color}`} />
+                                <span className="font-bold text-slate-800 text-sm">
+                                  {dayItem.name}
+                                </span>
+                                <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                                  {dayItem.en.slice(0, 3)}
+                                </span>
+                              </div>
+                            </td>
+
+                            {/* Morning Slot Column (09:00 - 12:00 น.) */}
+                            <td className="p-3 align-top border-r border-slate-100">
+                              {renderSlotCell(morningItem, dayItem.name, 'morning')}
+                            </td>
+
+                            {/* Afternoon Slot Column (13:00 - 16:00 น.) */}
+                            <td className="p-3 align-top">
+                              {renderSlotCell(afternoonItem, dayItem.name, 'afternoon')}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* TAB 2: EXAM SCHEDULE (ตารางสอบ) */}
+              {activeTab === 'exams' && (
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-2">
+                      <GraduationCap className="w-5 h-5 text-blue-600" />
+                      <h3 className="font-bold text-slate-800 text-sm md:text-base">
+                        กำหนดการสอบกลางภาค ประจำภาคการศึกษาที่ 1/2568
+                      </h3>
+                    </div>
+                    <span className="text-xs bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200 font-semibold">
+                      จัดห้องสอบครบเรียบร้อยแล้ว
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {exams.map((exam) => (
+                      <div
+                        key={exam.id}
+                        className="bg-white p-5 rounded-xl border border-slate-200/90 hover:border-blue-400 hover:shadow-md transition-all space-y-3"
+                      >
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <span className="inline-block text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700 mb-1">
+                              {exam.type}
+                            </span>
+                            <h4 className="font-bold text-slate-900 text-base">
+                              {exam.code} {exam.name}
+                            </h4>
+                          </div>
+                          <span className="text-xs font-semibold px-2 py-1 rounded-md bg-slate-100 text-slate-700">
+                            {exam.date}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-1 border-t border-slate-100">
+                          <div>
+                            <span className="text-slate-400 block">เวลาสอบ:</span>
+                            <span className="font-semibold text-slate-800">{exam.time}</span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block">ห้องสอบ:</span>
+                            <span className="font-semibold text-slate-800">{exam.room}</span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block">จำนวนผู้เข้าสอบ:</span>
+                            <span className="font-semibold text-slate-800">{exam.seats}</span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block">กรรมการคุมสอบ:</span>
+                            <span className="font-semibold text-slate-800">{exam.proctor}</span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                          <button
+                            onClick={() => showToast(`พิมพ์บัตรสอบรายวิชา ${exam.code} แล้ว`)}
+                            className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 p-1 hover:underline"
+                          >
+                            <Printer className="w-3.5 h-3.5" />
+                            พิมพ์รายชื่อผู้เข้าสอบ
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Footer Legend & Summary inside Card */}
+              <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 gap-2">
+                <div>
+                  แสดง {activeCourses.length} รายวิชา • เวลาเรียนตามตารางประจำภาคเรียน 1/2568
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
+                    <span>คาบเรียน / ปฏิบัติการ</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full border border-slate-400 bg-white" />
+                    <span>ช่วงเวลาว่าง</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          {/* Bottom Footer */}
+          <footer className="mt-auto px-8 py-5 border-t border-slate-200 bg-white flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+            <div>
+              ©TBL REG • ระบบบริหารจัดการการเรียนรู้และทะเบียนพนักงาน
+            </div>
+            <div className="flex items-center gap-3">
+              <span>เวอร์ชัน 2.4.0</span>
+              <span>•</span>
+              <span className="text-emerald-600 font-medium">สถานะเซิร์ฟเวอร์: ปกติ 100%</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      {/* ========================================================= */}
+      {/* MODAL 1: ADD / EDIT SCHEDULE MODAL                        */}
+      {/* ========================================================= */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden animate-in zoom-in-95 duration-200">
+            {/* Modal Header */}
+            <div className="px-6 py-4 bg-gradient-to-r from-blue-700 to-indigo-700 text-white flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <CalendarDays className="w-5 h-5 text-cyan-300" />
+                <h3 className="font-bold text-lg">จัดตารางเรียนใหม่</h3>
+              </div>
+              <button
+                onClick={() => setIsAddModalOpen(false)}
+                className="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleSaveSchedule} className="p-6 space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                {/* Day selector */}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    วันสอน <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={formData.day}
+                    onChange={(e) => setFormData({ ...formData, day: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  >
+                    <option value="จันทร์">วันจันทร์</option>
+                    <option value="อังคาร">วันอังคาร</option>
+                    <option value="พุธ">วันพุธ</option>
+                    <option value="พฤหัส">วันพฤหัส</option>
+                    <option value="ศุกร์">วันศุกร์</option>
+                  </select>
+                </div>
+
+                {/* Time Slot */}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    ช่วงเวลา <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={formData.timeSlot}
+                    onChange={(e) => setFormData({ ...formData, timeSlot: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  >
+                    <option value="morning">ช่วงเช้า (09:00 – 12:00 น.)</option>
+                    <option value="afternoon">ช่วงบ่าย (13:00 – 16:00 น.)</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Course Code & Sec */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    รหัสวิชา <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="เช่น IT-204, CP-212"
+                    value={formData.code}
+                    onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 uppercase font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    กลุ่มเรียน (Sec)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Sec 1"
+                    value={formData.sec}
+                    onChange={(e) => setFormData({ ...formData, sec: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              {/* Subject Name */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  ชื่อรายวิชา <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="เช่น การวิเคราะห์และออกแบบระบบ"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                />
+              </div>
+
+              {/* Instructor & Room */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    อาจารย์ผู้สอน <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="เช่น ดร.A369, อ.A035"
+                    value={formData.instructor}
+                    onChange={(e) => setFormData({ ...formData, instructor: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    ห้องเรียน / แล็บ <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="เช่น ห้อง IT-302, COM-LAB 4"
+                    value={formData.room}
+                    onChange={(e) => setFormData({ ...formData, room: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              {/* Slide toggle */}
+              <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-blue-600" />
+                  <span className="text-xs font-medium text-slate-700">แนบสไลด์ / เอกสารการสอน</span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={formData.hasSlides}
+                  onChange={(e) => setFormData({ ...formData, hasSlides: e.target.checked })}
+                  className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                />
+              </div>
+
+              {/* Action buttons */}
+              <div className="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setIsAddModalOpen(false)}
+                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-sm font-medium transition-colors"
+                >
+                  ยกเลิก
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-blue-500/20 transition-all"
+                >
+                  บันทึกลงตาราง
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================= */}
+      {/* MODAL 2: PRINT PREVIEW MODAL                              */}
+      {/* ========================================================= */}
+      {isPrintModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden">
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Printer className="w-5 h-5 text-cyan-400" />
+                <h3 className="font-bold text-lg">พิมพ์ตารางสอนประจำสัปดาห์</h3>
+              </div>
+              <button
+                onClick={() => setIsPrintModalOpen(false)}
+                className="text-slate-400 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+              <div className="p-6 border-2 border-slate-200 rounded-xl space-y-4 bg-white">
+                <div className="text-center pb-4 border-b border-slate-200">
+                  <h4 className="font-extrabold text-slate-900 text-lg uppercase tracking-wide">
+                    TBL REG - Thai Beverage Logistics
+                  </h4>
+                  <p className="text-xs text-slate-600">
+                    ตารางสอนและคาบเรียนประจำสัปดาห์ ภาคการศึกษาที่ 1/2568
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    พิมพ์เมื่อ {new Date().toLocaleDateString('th-TH')} • จำนวนวิชา: {activeCourses.length} รายวิชา
+                  </p>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  {DAYS.map((d) => {
+                    const dayCourses = activeCourses.filter((c) => c.day === d.name);
+                    return (
+                      <div key={d.name} className="py-2 border-b border-slate-100 flex items-start gap-4">
+                        <span className="font-bold w-16 text-slate-800">{d.name}:</span>
+                        <div className="flex-1 space-y-1">
+                          {dayCourses.length > 0 ? (
+                            dayCourses.map((c) => (
+                              <div key={c.id} className="flex items-center justify-between">
+                                <span className="font-semibold text-slate-700">
+                                  {c.time} • {c.code} {c.name} ({c.sec})
+                                </span>
+                                <span className="text-slate-500">
+                                  {c.instructor} [{c.room}]
+                                </span>
+                              </div>
+                            ))
+                          ) : (
+                            <span className="text-slate-400 italic">ไม่มีการเรียนการสอน</span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+              <span className="text-xs text-slate-500">
+                รองรับกระดาษ A4 แนวนอนและแนวตั้ง
+              </span>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setIsPrintModalOpen(false)}
+                  className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 rounded-xl"
+                >
+                  ปิด
+                </button>
+                <button
+                  onClick={() => {
+                    window.print();
+                    setIsPrintModalOpen(false);
+                  }}
+                  className="px-5 py-2 text-sm font-bold bg-blue-600 text-white rounded-xl hover:bg-blue-700 shadow"
+                >
+                  ส่งออกเพื่อพิมพ์ (Print)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================= */}
+      {/* MODAL 3: SLIDE PREVIEW MODAL                              */}
+      {/* ========================================================= */}
+      {isSlideModalOpen && selectedSlideItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden">
+            <div className="px-6 py-4 bg-blue-700 text-white flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <FileText className="w-5 h-5 text-cyan-300" />
+                <h3 className="font-bold text-base">
+                  เอกสารประกอบการสอน: {selectedSlideItem.code}
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsSlideModalOpen(false)}
+                className="text-white/80 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs uppercase">
+                  PDF
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-bold text-slate-800 text-sm truncate">
+                    {selectedSlideItem.slideUrl || `${selectedSlideItem.code}-Handout.pdf`}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    ขนาด: 14.8 MB • อัปเดตล่าสุด: สัปดาห์นี้ • {selectedSlideItem.instructor}
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-xs text-slate-600 leading-relaxed bg-blue-50/50 p-3.5 rounded-xl border border-blue-100">
+                <span className="font-bold text-blue-900 block mb-1">
+                  หัวข้อบทเรียนประจำวิชา:
+                </span>
+                {selectedSlideItem.name} ({selectedSlideItem.sec}) บรรยายโดย {selectedSlideItem.instructor} ณ {selectedSlideItem.room}
+              </div>
+            </div>
+
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+              <button
+                onClick={() => setIsSlideModalOpen(false)}
+                className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 rounded-xl"
+              >
+                ปิด
+              </button>
+              <button
+                onClick={() => {
+                  showToast(`ดาวน์โหลดไฟล์ ${selectedSlideItem.code} เรียบร้อยแล้ว`);
+                  setIsSlideModalOpen(false);
+                }}
+                className="px-5 py-2 text-sm font-bold bg-blue-600 text-white rounded-xl hover:bg-blue-700 shadow flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                ดาวน์โหลดเอกสาร
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  // Helper renderer for each schedule slot cell
+  function renderSlotCell(item, dayName, timeSlot) {
+    // 1. If empty or independent study period
+    if (!item || item.isEmpty) {
+      return (
+        <div
+          onClick={() => handleOpenAddForSlot(dayName, timeSlot)}
+          className="group relative h-full min-h-[96px] rounded-xl border border-dashed border-slate-200 bg-slate-50/40 hover:bg-blue-50/50 hover:border-blue-300 p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all"
+        >
+          <span className="text-xs text-slate-400 group-hover:text-blue-600 transition-colors">
+            {item?.emptyNote || 'ไม่มีการเรียนการสอน (ช่วงว่าง)'}
+          </span>
+          <div className="mt-1.5 opacity-0 group-hover:opacity-100 flex items-center gap-1 text-[11px] font-bold text-blue-600 transition-opacity">
+            <Plus className="w-3.5 h-3.5" />
+            <span>คลิกเพื่อจัดตาราง</span>
+          </div>
+        </div>
+      );
+    }
+
+    const isCancelled = item.status === 'cancelled';
+    const isMorning = timeSlot === 'morning';
+
+    // 2. Active Subject Card
+    return (
+      <div
+        className={`relative group rounded-xl p-4 border transition-all ${
+          isCancelled
+            ? 'bg-rose-50/40 border-rose-200 hover:border-rose-300'
+            : isMorning
+            ? 'bg-white border-slate-200 hover:border-blue-400 hover:shadow-md'
+            : 'bg-white border-slate-200 hover:border-indigo-400 hover:shadow-md'
+        }`}
+      >
+        {/* Top line: Course code, title, and status badge */}
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="font-extrabold text-blue-900 text-sm">
+                {item.code}
+              </span>
+              <span className="font-bold text-slate-800 text-sm">
+                {item.name}
+              </span>
+              <span className="text-xs font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                ({item.sec})
+              </span>
+            </div>
+
+            {/* Instructor & Room row */}
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
+              <span>{item.instructor}</span>
+              <span>•</span>
+              <span className="font-medium text-slate-700">{item.room}</span>
+            </div>
+          </div>
+
+          {/* Status Badge */}
+          <div>
+            {isCancelled ? (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-200">
+                ยกเลิกการสอน
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/70">
+                ตามกำหนด
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Bottom line: Time, Slide attachment, and Cancel button */}
+        <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-3">
+            {/* Time display */}
+            <div className="flex items-center gap-1 text-slate-500">
+              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <span>{item.time}</span>
+            </div>
+
+            {/* Slides / Documents indicator */}
+            {item.hasSlides ? (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleViewSlide(item);
+                }}
+                className="flex items-center gap-1 text-blue-600 hover:text-blue-800 font-semibold hover:underline"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>ดูสไลด์</span>
+              </button>
+            ) : (
+              <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                <FileX className="w-3.5 h-3.5 text-slate-300" />
+                ไม่มีเอกสารประกอบ
+              </span>
+            )}
+          </div>
+
+          {/* Action Button: ✕ ยกเลิกการสอน (matching screenshot) / ↺ คืนสถานะ */}
+          <div>
+            <button
+              onClick={() => handleToggleStatus(item.id)}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                isCancelled
+                  ? 'bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200'
+                  : 'bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 hover:border-rose-200'
+              }`}
+            >
+              {isCancelled ? (
+                <>
+                  <RotateCcw className="w-3 h-3 text-blue-600" />
+                  <span>คืนสถานะการสอน</span>
+                </>
+              ) : (
+                <>
+                  <X className="w-3 h-3 text-slate-400 group-hover:text-rose-500" />
+                  <span>ยกเลิกการสอน</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+}

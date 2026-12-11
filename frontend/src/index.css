@@ -1,0 +1,801 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sarabun: 'TH Sarabun New', 'THSarabunNew', 'Sarabun', Tahoma, sans-serif;
+  --font-thai: 'TH Sarabun New', 'THSarabunNew', 'Sarabun', Tahoma, sans-serif;
+  --font-sans: 'TH Sarabun New', 'THSarabunNew', 'Sarabun', Tahoma, sans-serif;
+}
+
+/* ------------------------------------------------------------- */
+/* TBL REG Enterprise ERP Typography: TH Sarabun New (Bundled)   */
+/* ------------------------------------------------------------- */
+@font-face {
+  font-family: 'TH Sarabun New';
+  src:
+    local('TH Sarabun New'),
+    local('THSarabunNew'),
+    url('/fonts/THSarabunNew.ttf') format('truetype');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TH Sarabun New';
+  src:
+    local('TH Sarabun New Bold'),
+    local('THSarabunNew-Bold'),
+    url('/fonts/THSarabunNew-Bold.ttf') format('truetype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TH Sarabun New';
+  src:
+    local('TH Sarabun New Italic'),
+    local('THSarabunNew-Italic'),
+    url('/fonts/THSarabunNew-Italic.ttf') format('truetype');
+  font-weight: 100 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TH Sarabun New';
+  src:
+    local('TH Sarabun New BoldItalic'),
+    local('THSarabunNew-BoldItalic'),
+    url('/fonts/THSarabunNew-BoldItalic.ttf') format('truetype');
+  font-weight: 600 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-sarabun: 'TH Sarabun New', 'THSarabunNew', 'Sarabun', Tahoma, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-thai: var(--font-sarabun);
+    --font-sans: var(--font-sarabun);
+
+    /* TBL REG Typography Scale Tokens (TH Sarabun New Standard) */
+    --text-page-title: 24px;
+    --text-section-title: 22px;
+    --text-card-title: 20px;
+    --text-subtitle: 20px;
+    --text-body: 18px;
+    --text-secondary: 16px;
+    --text-table-head: 18px;
+    --text-table-cell: 16px;
+    --text-label: 18px;
+    --text-placeholder: 16px;
+    --text-button: 18px;
+
+    /* Thai-optimized Line Heights */
+    --lh-heading: 1.4;
+    --lh-subtitle: 1.45;
+    --lh-body: 1.55;
+    --lh-table: 1.5;
+    --lh-control: 1.4;
+
+    font-family: var(--font-sarabun);
+    font-size: calc(18px * 1);
+    font-weight: 400;
+    line-height: var(--lh-body);
+    --tbl-font-scale: 1;
+
+    --tbl-navy: #142B4A;
+    --tbl-blue: #2563EB; /* Modern Royal Blue */
+    --tbl-bg: #F7F9FC;
+    --tbl-white: #FFFFFF;
+    --tbl-text: #1E293B;
+    --tbl-secondary: #64748B;
+    --tbl-border: #E2E8F0;
+    --tbl-success: #16A34A;
+    --tbl-warning: #EA8A28;
+    --tbl-danger: #DC2626;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sarabun) !important;
+  }
+
+  html {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-sarabun) !important;
+    background-color: #F7F9FC;
+    color: #1E293B;
+    font-size: calc(18px * 1);
+    font-weight: 400;
+    line-height: var(--lh-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-sarabun) !important;
+    background-color: #F7F9FC;
+    color: #1E293B;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--lh-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Universal TH Sarabun New coverage */
+  button, input, select, textarea, table, th, td, div, span, p, h1, h2, h3, h4, h5, h6, a, label, li, ul, ol, form, header, main, nav, footer, aside, section, optgroup, option {
+    font-family: var(--font-sarabun);
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    font-family: var(--font-sarabun) !important;
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+  }
+
+  /* Semantic Heading, Label & Button Defaults (Preserves Tailwind color & layout utilities) */
+  h1 {
+    font-size: var(--text-page-title);
+    font-weight: 700;
+    line-height: var(--lh-heading);
+  }
+
+  h2 {
+    font-size: var(--text-section-title);
+    font-weight: 700;
+    line-height: var(--lh-heading);
+  }
+
+  h3 {
+    font-size: var(--text-card-title);
+    font-weight: 700;
+    line-height: var(--lh-heading);
+  }
+
+  h4, h5, h6 {
+    font-size: var(--text-subtitle);
+    font-weight: 400;
+    line-height: var(--lh-subtitle);
+  }
+
+  label {
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: var(--lh-control);
+  }
+
+  button {
+    font-size: var(--text-button);
+    font-weight: 700;
+    line-height: var(--lh-control);
+  }
+
+  small {
+    font-size: var(--text-secondary);
+    font-weight: 400;
+    line-height: var(--lh-table);
+  }
+}
+
+/* ------------------------------------------------------------- */
+/* TBL REG Modern Enterprise Typography Tokens (TH Sarabun New)  */
+/* ------------------------------------------------------------- */
+/* หัวข้อหน้าหลัก: 24px Bold 700 */
+.tbl-page-title {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-page-title) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-heading);
+}
+
+/* หัวข้อ Section: 22px Bold 700 */
+.tbl-section-title {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-section-title) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-heading);
+}
+
+/* หัวข้อการ์ด: 20px Bold 700 */
+.tbl-item-title,
+.tbl-card-title {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-card-title) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-heading);
+}
+
+/* หัวข้อย่อย: 20px Regular 400 */
+.tbl-subtitle {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-subtitle) !important;
+  font-weight: 400 !important;
+  line-height: var(--lh-subtitle);
+}
+
+/* Label ฟอร์ม: 18px Bold 700 */
+.tbl-label {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-label) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-control);
+}
+
+/* หัวตาราง: 18px Bold 700 */
+th,
+thead th,
+.tbl-th {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-table-head) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-table);
+}
+
+/* ข้อมูลในตาราง: 16px Regular 400 */
+td,
+tbody td,
+.tbl-td {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-table-cell) !important;
+  font-weight: 400 !important;
+  line-height: var(--lh-table);
+}
+
+/* เนื้อหาทั่วไป: 18px Regular 400 */
+p,
+li,
+.tbl-body {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--lh-body);
+}
+
+/* ข้อมูลรอง: 16px Regular 400 */
+.tbl-secondary,
+.text-secondary-sub {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-secondary) !important;
+  font-weight: 400 !important;
+  line-height: var(--lh-table);
+}
+
+/* Form inputs & dropdowns: 18px Regular 400 */
+input,
+select,
+textarea,
+optgroup,
+option {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--lh-control);
+}
+
+/* Placeholder: 16px Regular 400 */
+input::placeholder,
+textarea::placeholder,
+::placeholder {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-placeholder) !important;
+  font-weight: 400 !important;
+  color: #94A3B8;
+}
+
+/* ตัวเลขสถิติ (KPI Metrics: 28px / Weight 700 Bold) */
+.tbl-kpi-num,
+.tbl-stat-number {
+  font-family: var(--font-sarabun) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------- */
+/* TBL REG Button System Tokens & States                         */
+/* ------------------------------------------------------------- */
+/* Buttons: 18px / Weight 700 Bold */
+.tbl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-button) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-control);
+  box-shadow: 0 1px 2px 0 rgba(37, 99, 235, 0.2);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.tbl-btn-primary:hover {
+  background-color: #1D4ED8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+.tbl-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Action Button (White / Light with Border: 18px / 700 Bold) */
+.tbl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-button) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-control);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.tbl-btn-secondary:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+/* Destructive Action Button (Red: 18px / 700 Bold) */
+.tbl-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-button) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-control);
+  box-shadow: 0 1px 2px 0 rgba(220, 38, 38, 0.2);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.tbl-btn-danger:hover {
+  background-color: #B91C1C;
+}
+
+/* Text Action Link */
+.tbl-btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #2563EB;
+  font-family: var(--font-sarabun) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: color 150ms ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+.tbl-btn-text:hover {
+  color: #1D4ED8;
+  text-decoration: underline;
+}
+
+/* Standard Card Container */
+.tbl-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Glassmorphism custom utilities for login */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 30px 60px -15px rgba(0, 10, 30, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: var(--font-sarabun) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #38bdf8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-sarabun) !important;
+  font-size: 14px !important;
+  font-weight: 300 !important;
+}
+
+.font-thai,
+.font-thai *,
+.font-sarabun,
+.font-sarabun *,
+.font-sans,
+.font-sans * {
+  font-family: var(--font-sarabun) !important;
+}
+
+/* Ensure interactive form elements always inherit TH Sarabun New */
+input,
+select,
+textarea,
+optgroup,
+option {
+  font-family: var(--font-sarabun) !important;
+  font-size: var(--text-body);
+}
+
+button {
+  font-family: var(--font-sarabun) !important;
+}
+
+/* Rule: Minimum readable text size 15px across legacy tiny utility classes in TH Sarabun New */
+.text-\[9\.5px\],
+.text-\[10px\],
+.text-\[11px\],
+.text-\[12px\],
+.text-\[12\.5px\],
+.text-\[13px\],
+.text-\[13\.5px\],
+.text-xs {
+  font-size: 15px !important;
+}
+
+
+/* Next-Gen Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.8deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+/* Truck Motion & Driving Keyframes (Driving across bottom of screen from left to right) */
+@keyframes truck-rumble {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-1.2px);
+  }
+  75% {
+    transform: translateY(0.8px);
+  }
+}
+
+@keyframes truck-drive-bottom {
+  0% {
+    transform: translateX(-260px);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 280px));
+    opacity: 0;
+  }
+}
+
+@keyframes headlight-glow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.animate-truck-rumble {
+  animation: truck-rumble 0.22s linear infinite;
+}
+
+.animate-headlight-glow {
+  animation: headlight-glow 1.6s ease-in-out infinite;
+}
+
+/* ============================================================= */
+/* SCROLLBAR SYSTEM: Left Menu Sidebar & Right Main Website      */
+/* ============================================================= */
+
+/* 1. Global / Main Website Scrollbar (Right Side of Web & Content) */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .main-scrollbar,
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #94A3B8 #F1F5F9;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-left: 1px solid #E2E8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+  border: 1.5px solid #F1F5F9;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+  border: 1.5px solid #F1F5F9;
+  background-clip: padding-box;
+}
+
+/* ============================================================= */
+/* 2. Left Menu Sidebar (3-Tier Layout & Custom ERP Scrollbar)   */
+/* ============================================================= */
+
+.sidebar,
+.sidebar-container,
+aside.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  flex-shrink: 0 !important;
+}
+
+.sidebar-navigation,
+.sidebar-scrollbar {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: #60a5fa transparent;
+}
+
+.sidebar-footer {
+  flex-shrink: 0 !important;
+}
+
+/* WebKit Custom Scrollbar (Chrome, Edge, Safari, Opera) */
+.sidebar-navigation::-webkit-scrollbar,
+.sidebar-scrollbar::-webkit-scrollbar,
+aside .sidebar-scrollbar::-webkit-scrollbar,
+aside .sidebar-navigation::-webkit-scrollbar,
+aside .overflow-y-auto::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-button,
+.sidebar-scrollbar::-webkit-scrollbar-button,
+aside .sidebar-scrollbar::-webkit-scrollbar-button,
+aside .sidebar-navigation::-webkit-scrollbar-button,
+aside .overflow-y-auto::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-corner,
+.sidebar-scrollbar::-webkit-scrollbar-corner,
+aside .sidebar-scrollbar::-webkit-scrollbar-corner,
+aside .sidebar-navigation::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-track,
+.sidebar-scrollbar::-webkit-scrollbar-track,
+aside .sidebar-scrollbar::-webkit-scrollbar-track,
+aside .sidebar-navigation::-webkit-scrollbar-track,
+aside .overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent !important;
+  border: none !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb,
+.sidebar-scrollbar::-webkit-scrollbar-thumb,
+aside .sidebar-scrollbar::-webkit-scrollbar-thumb,
+aside .sidebar-navigation::-webkit-scrollbar-thumb,
+aside .overflow-y-auto::-webkit-scrollbar-thumb {
+  background: rgba(147, 197, 253, 0.65) !important;
+  border-radius: 10px !important;
+  transition: background 0.2s ease;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb:hover,
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover,
+aside .sidebar-scrollbar::-webkit-scrollbar-thumb:hover,
+aside .sidebar-navigation::-webkit-scrollbar-thumb:hover,
+aside .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #93c5fd !important;
+}
+
+
+/* ============================================================= */
+/* GLOBAL FONT SIZE SCALER EXEMPT & MODERN SLIDER                */
+/* ============================================================= */
+[data-font-scale-exempt="true"],
+[data-font-scale-exempt="true"] * {
+  --tbl-font-scale: 1 !important;
+}
+
+.tbl-font-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.tbl-font-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #1D74E8;
+  box-shadow: 0 2px 6px rgba(29, 116, 232, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tbl-font-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 3px 10px rgba(29, 116, 232, 0.48);
+}
+
+.tbl-font-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #1D74E8;
+  box-shadow: 0 2px 6px rgba(29, 116, 232, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ------------------------------------------------------------- */
+/* User portal typography hierarchy: 20px base body & table text */
+/* with bold headings & column headers for clear visual order.   */
+/* ------------------------------------------------------------- */
+.tbl-user-portal {
+  --text-page-title: 28px;
+  --text-section-title: 24px;
+  --text-card-title: 22px;
+  --text-subtitle: 20px;
+  --text-body: 20px;
+  --text-secondary: 17px;
+  --text-table-head: 21px;
+  --text-table-cell: 20px;
+  --text-label: 20px;
+  --text-placeholder: 18px;
+  --text-button: 20px;
+}
+
+.tbl-user-portal h1,
+.tbl-user-portal h2,
+.tbl-user-portal h3,
+.tbl-user-portal h4,
+.tbl-user-portal th,
+.tbl-user-portal thead th {
+  font-weight: 700 !important;
+}
+
+.tbl-user-portal th,
+.tbl-user-portal thead th,
+.tbl-user-portal .tbl-th {
+  font-size: 21px !important;
+}
+
+.tbl-user-portal td,
+.tbl-user-portal tbody td,
+.tbl-user-portal .tbl-td {
+  font-size: 20px !important;
+  font-weight: 500 !important;
+}
+
+.tbl-user-portal td.font-bold,
+.tbl-user-portal tbody td.font-bold {
+  font-weight: 700 !important;
+}
+
+/* ------------------------------------------------------------- */
+/* Admin Grades page typography: 24-25px bold headings & 20px    */
+/* crisp non-thin subtext, inputs, and buttons.                  */
+/* ------------------------------------------------------------- */
+.tbl-admin-grades {
+  --text-body: 19px;
+  --text-label: 19px;
+  --text-button: 18px;
+  --text-table-head: 20px;
+  --text-table-cell: 19px;
+}
+
+.tbl-admin-grades input,
+.tbl-admin-grades select {
+  font-size: 18.5px !important;
+  font-weight: 400 !important;
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "IMP-1796193619811-434",
+    "fileName": "TBL_REG_Shared_Registration_Status_Template (2).xlsx",
+    "storedName": "IMP-1796193619811-434_TBL_REG_Shared_Registration_Status_Template (2).xlsx",
+    "hasBinaryFile": true,
+    "scope": "registration",
+    "scopeLabel": "จัดการการลงทะเบียน",
+    "fileSize": 9414,
+    "rowCount": 3,
+    "summary": {
+      "created": 0,
+      "updated": 0,
+      "unchanged": 3,
+      "skipped": 0,
+      "totalInDatabase": 12
+    },
+    "uploadedBy": "ผู้ดูแลระบบ TBL",
+    "uploadedAt": "2026-12-02T06:40:19.813Z",
+    "previewRows": [
+      {
+        "rowNum": 2,
+        "seq": "1",
+        "empId": "EMP001",
+        "employeeName": "นายสมชาย ใจดี",
+        "courseCode": "SEC-101",
+        "courseName": "ความปลอดภัยในการทำงาน",
+        "registrationStatus": "ลงทะเบียน",
+        "learningStatus": "เรียนเสร็จ",
+        "registrationDate": "2026-11-05",
+        "completedDate": "2026-11-20",
+        "expiryDate": "2027-11-20",
+        "note": "ตัวอย่าง: ข้อมูลครบทั้งลงทะเบียนและสถานะการเรียนรู้"
+      },
+      {
+        "rowNum": 3,
+        "seq": "2",
+        "empId": "EMP002",
+        "employeeName": "นางสาวกนกพร วารีศรี",
+        "courseCode": "TRN-101",
+        "courseName": "การใช้งานเครื่องมือเบื้องต้น เพื่อการทำงาน",
+        "registrationStatus": "ลงทะเบียน",
+        "learningStatus": "กำลังเรียน",
+        "registrationDate": "2026-11-10",
+        "completedDate": "",
+        "expiryDate": "",
+        "note": "ตัวอย่าง: อยู่ระหว่างการอบรม"
+      },
+      {
+        "rowNum": 4,
+        "seq": "3",
+        "empId": "EMP004",
+        "employeeName": "นายอัครเดช รัตนวุฒิ",
+        "courseCode": "TRN-103",
+        "courseName": "การใช้โปรแกรมเบื้องต้น",
+        "registrationStatus": "ไม่ลงทะเบียน",
+        "learningStatus": "ยังไม่เรียน",
+        "registrationDate": "",
+        "completedDate": "",
+        "expiryDate": "",
+        "note": "ตัวอย่าง: ยังไม่ได้ลงทะเบียนและยังไม่เริ่มเรียน"
+      }
+    ]
+  }
+]

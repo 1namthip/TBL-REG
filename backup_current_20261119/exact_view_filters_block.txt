@@ -1,0 +1,16 @@
+import json
+
+with open(r'C:\Users\narmthip yuangram\.gemini\antigravity\brain\52c00f7d-50f4-4c21-a359-d15836aea5b1\.system_generated\logs\transcript_full.jsonl', 'r', encoding='utf-8') as f:
+    for line in f:
+        if 'const [scheduleView' in line:
+            data = json.loads(line)
+            tool_calls = data.get('tool_calls') or []
+            for tc in tool_calls:
+                args = tc.get('args') or {}
+                content = args.get('Content') or args.get('Replacement') or ''
+                if 'const [scheduleView' in content:
+                    print("Found exact block!")
+                    print(content[:1500])
+                    with open('exact_view_filters_block.txt', 'w', encoding='utf-8') as out:
+                        out.write(content)
+                    break

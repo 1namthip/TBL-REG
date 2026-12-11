@@ -1,0 +1,29 @@
+import json
+
+log_path = r"C:\Users\narmthip yuangram\.gemini\antigravity\brain\52c00f7d-50f4-4c21-a359-d15836aea5b1\.system_generated\logs\transcript_full.jsonl"
+
+with open(log_path, 'r', encoding='utf-8') as f:
+    for line in f:
+        if 'const INITIAL_SCHEDULE = [' in line and 'DT-301' in line:
+            data = json.loads(line)
+            idx = data.get('step_index')
+            print(f"Step {idx}: type={data.get('type')}")
+            # check content
+            c = data.get('content', '')
+            if 'const INITIAL_SCHEDULE = [' in c and 'const INITIAL_EMPLOYEES = [' in c:
+                p1 = c.find("const INITIAL_SCHEDULE = [")
+                p2 = c.find("const INITIAL_EMPLOYEES = [", p1)
+                print(f"Step {idx}: len={p2-p1}")
+                with open('orig_sched_and_exams.txt', 'w', encoding='utf-8') as out:
+                    out.write(c[p1:p2])
+                break
+            # check tool_calls
+            for tc in data.get('tool_calls', []):
+                for k, v in tc.get('args', {}).items():
+                    if isinstance(v, str) and 'const INITIAL_SCHEDULE = [' in v and 'const INITIAL_EMPLOYEES = [' in v:
+                        p1 = v.find("const INITIAL_SCHEDULE = [")
+                        p2 = v.find("const INITIAL_EMPLOYEES = [", p1)
+                        print(f"Step {idx} arg {k}: len={p2-p1}")
+                        with open('orig_sched_and_exams.txt', 'w', encoding='utf-8') as out:
+                            out.write(v[p1:p2])
+                        break

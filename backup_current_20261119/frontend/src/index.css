@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mitr: "Mitr", sans-serif;
+}
+
+/* ------------------------------------------------------------- */
+/* TBL REG Enterprise ERP Typography: Mitr                         */
+/* ------------------------------------------------------------- */
+@layer base {
+  :root {
+    --font-mitr: 'Mitr', Tahoma, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sarabun: var(--font-mitr);
+    --tbl-navy: #142B4A;
+    --tbl-blue: #2563EB; /* Modern Royal Blue */
+    --tbl-bg: #F7F9FC;
+    --tbl-white: #FFFFFF;
+    --tbl-text: #1E293B;
+    --tbl-secondary: #64748B;
+    --tbl-border: #E2E8F0;
+    --tbl-success: #16A34A;
+    --tbl-warning: #EA8A28;
+    --tbl-danger: #DC2626;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mitr);
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-mitr);
+    background-color: #F7F9FC;
+    color: #1E293B;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Universal font coverage: Sidebar, Header, Tables, Buttons, Input, Select, Modal, Dropdown */
+  button, input, select, textarea, table, th, td, div, span, p, h1, h2, h3, h4, h5, h6, a, label, li, ul, ol, form, header, main, nav, footer, aside, section {
+    font-family: var(--font-mitr);
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+/* ------------------------------------------------------------- */
+/* TBL REG Modern Enterprise Typography Scale (Requirements Spec)*/
+/* ------------------------------------------------------------- */
+/* 1. ชื่อหน้าหลัก 24–26px น้ำหนัก Semibold */
+.tbl-page-title {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1E293B;
+  letter-spacing: -0.01em;
+}
+
+/* 2. หัวข้อส่วนต่าง ๆ 20–22px น้ำหนัก Semibold */
+.tbl-section-title {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1E293B;
+}
+
+/* 3. ชื่อข้อมูลสำคัญ 20px น้ำหนัก Medium */
+.tbl-item-title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #1E293B;
+}
+
+/* 4. เนื้อหาทั่วไป 18px น้ำหนัก Regular */
+.tbl-body {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #1E293B;
+}
+
+/* 5. ข้อมูลรอง 16–18px น้ำหนัก Regular */
+.tbl-secondary {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #64748B;
+}
+
+/* 6. ตัวเลขสำคัญ (KPI Metrics) 26–32px */
+.tbl-kpi-num {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1E293B;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------- */
+/* TBL REG Button System Tokens & States                         */
+/* ------------------------------------------------------------- */
+/* Primary Action Button (Royal Blue) */
+.tbl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 0.75rem;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 1px 2px 0 rgba(37, 99, 235, 0.2);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.tbl-btn-primary:hover {
+  background-color: #1D4ED8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+.tbl-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Action Button (White / Light with Border) */
+.tbl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.tbl-btn-secondary:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+/* Destructive Action Button (Red) */
+.tbl-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 1px 2px 0 rgba(220, 38, 38, 0.2);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.tbl-btn-danger:hover {
+  background-color: #B91C1C;
+}
+
+/* Text Action Link (Viewing details, modal trigger) */
+.tbl-btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #2563EB;
+  font-size: 17px;
+  font-weight: 500;
+  transition: color 150ms ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+.tbl-btn-text:hover {
+  color: #1D4ED8;
+  text-decoration: underline;
+}
+
+/* Standard Card Container */
+.tbl-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Glassmorphism custom utilities for login */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 30px 60px -15px rgba(0, 10, 30, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #38bdf8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.font-thai,
+.font-sarabun,
+.font-mitr {
+  font-family: var(--font-mitr);
+}
+
+
+/* Next-Gen Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.8deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+/* Truck Motion & Driving Keyframes (Driving across bottom of screen from left to right) */
+@keyframes truck-rumble {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-1.2px);
+  }
+  75% {
+    transform: translateY(0.8px);
+  }
+}
+
+@keyframes truck-drive-bottom {
+  0% {
+    transform: translateX(-260px);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 280px));
+    opacity: 0;
+  }
+}
+
+@keyframes headlight-glow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.animate-truck-rumble {
+  animation: truck-rumble 0.22s linear infinite;
+}
+
+.animate-headlight-glow {
+  animation: headlight-glow 1.6s ease-in-out infinite;
+}
+
+/* ============================================================= */
+/* SCROLLBAR SYSTEM: Left Menu Sidebar & Right Main Website      */
+/* ============================================================= */
+
+/* 1. Global / Main Website Scrollbar (Right Side of Web & Content) */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .main-scrollbar,
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #94A3B8 #F1F5F9;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-left: 1px solid #E2E8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+  border: 1.5px solid #F1F5F9;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+  border: 1.5px solid #F1F5F9;
+  background-clip: padding-box;
+}
+
+/* ============================================================= */
+/* 2. Left Menu Sidebar (3-Tier Layout & Custom ERP Scrollbar)   */
+/* ============================================================= */
+
+.sidebar,
+.sidebar-container,
+aside.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  flex-shrink: 0 !important;
+}
+
+.sidebar-navigation,
+.sidebar-scrollbar {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: #60a5fa transparent;
+}
+
+.sidebar-footer {
+  flex-shrink: 0 !important;
+}
+
+/* WebKit Custom Scrollbar (Chrome, Edge, Safari, Opera) */
+.sidebar-navigation::-webkit-scrollbar,
+.sidebar-scrollbar::-webkit-scrollbar,
+aside .sidebar-scrollbar::-webkit-scrollbar,
+aside .sidebar-navigation::-webkit-scrollbar,
+aside .overflow-y-auto::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-button,
+.sidebar-scrollbar::-webkit-scrollbar-button,
+aside .sidebar-scrollbar::-webkit-scrollbar-button,
+aside .sidebar-navigation::-webkit-scrollbar-button,
+aside .overflow-y-auto::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-corner,
+.sidebar-scrollbar::-webkit-scrollbar-corner,
+aside .sidebar-scrollbar::-webkit-scrollbar-corner,
+aside .sidebar-navigation::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-track,
+.sidebar-scrollbar::-webkit-scrollbar-track,
+aside .sidebar-scrollbar::-webkit-scrollbar-track,
+aside .sidebar-navigation::-webkit-scrollbar-track,
+aside .overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent !important;
+  border: none !important;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb,
+.sidebar-scrollbar::-webkit-scrollbar-thumb,
+aside .sidebar-scrollbar::-webkit-scrollbar-thumb,
+aside .sidebar-navigation::-webkit-scrollbar-thumb,
+aside .overflow-y-auto::-webkit-scrollbar-thumb {
+  background: rgba(147, 197, 253, 0.65) !important;
+  border-radius: 10px !important;
+  transition: background 0.2s ease;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb:hover,
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover,
+aside .sidebar-scrollbar::-webkit-scrollbar-thumb:hover,
+aside .sidebar-navigation::-webkit-scrollbar-thumb:hover,
+aside .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #93c5fd !important;
+}

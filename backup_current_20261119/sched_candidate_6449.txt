@@ -1,0 +1,42 @@
+import json
+
+log_path = r"C:\Users\narmthip yuangram\.gemini\antigravity\brain\52c00f7d-50f4-4c21-a359-d15836aea5b1\.system_generated\logs\transcript_full.jsonl"
+
+found_sched = None
+with open(log_path, 'r', encoding='utf-8') as f:
+    for line in f:
+        if 'SCH-01' in line and 'EMPTY-04C' in line and 'DT-301' in line:
+            data = json.loads(line)
+            idx = data.get('step_index')
+            # Check content
+            c = data.get('content', '')
+            if 'const INITIAL_SCHEDULE = [' in c:
+                p1 = c.find("const INITIAL_SCHEDULE = [")
+                p2 = c.find("];\n\n// Mock Exam Schedule Data", p1)
+                if p2 == -1:
+                    p2 = c.find("];\n\n// Mock", p1)
+                if p1 != -1 and p2 != -1:
+                    print(f"Found in content of step {idx}, len {p2-p1}")
+                    found_sched = c[p1:p2+2]
+                    break
+            # Check tool_calls
+            for tc in data.get('tool_calls', []):
+                for k, v in tc.get('args', {}).items():
+                    if isinstance(v, str) and 'const INITIAL_SCHEDULE = [' in v:
+                        p1 = v.find("const INITIAL_SCHEDULE = [")
+                        p2 = v.find("];\n\n// Mock Exam Schedule Data", p1)
+                        if p2 == -1:
+                            p2 = v.find("];\n\n// Mock", p1)
+                        if p1 != -1 and p2 != -1:
+                            print(f"Found in tool_calls of step {idx}, len {p2-p1}")
+                            found_sched = v[p1:p2+2]
+                            break
+            if found_sched:
+                break
+
+if found_sched:
+    with open('exact_original_initial_schedule.txt', 'w', encoding='utf-8') as out:
+        out.write(found_sched)
+    print("Saved exact_original_initial_schedule.txt! Len:", len(found_sched))
+else:
+    print("Not found yet, let's widen search")

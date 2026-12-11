@@ -1,0 +1,284 @@
+# -*- coding: utf-8 -*-
+with open('frontend/src/components/AdminSchedule.jsx', 'r', encoding='utf-8') as f:
+    content = f.read()
+
+# 1. Remove ChevronLeft
+content = content.replace("  ChevronLeft,\n", "")
+
+# 2. Remove THAI_MONTH_NAMES, CALENDAR_DAYS_HEADER, CALENDAR_SPECIAL_EVENTS
+cal_start_marker = "// Thai Calendar Localization & Header Names\n"
+cal_end_marker = "// Comprehensive Initial Schedule with Morning"
+p1 = content.find(cal_start_marker)
+p2 = content.find(cal_end_marker)
+if p1 != -1 and p2 != -1:
+    content = content[:p1] + content[p2:]
+    print("Removed calendar constants!")
+else:
+    print("Calendar constants marker not found!")
+
+# 3. Remove calendar state variables
+state_block = """  // Monthly Calendar Navigation & Controls
+  const [calendarDate, setCalendarDate] = useState(new Date(2026, 10, 8)); // Default to Nov 8, 2026 (2569) matching reference image
+  const [selectedCalendarDate, setSelectedCalendarDate] = useState(new Date(2026, 10, 8));
+  const [calendarViewMode, setCalendarViewMode] = useState('month'); // 'month' | 'week' | 'day'
+  const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
+  const [calendarRoomFilter, setCalendarRoomFilter] = useState('all');\n"""
+content = content.replace(state_block, "")
+
+# 4. Restore handleOpenDetailModal
+old_modal_handler = """  // Open Course Detail Modal (Modal 1)
+  const handleOpenDetailModal = (course, dateObj = null) => {
+    if (!course || course.isEmpty) return;
+    let dateStr = '';
+    if (dateObj instanceof Date) {
+      const thaiDay = CALENDAR_DAYS_HEADER[dateObj.getDay()]?.name || course.day;
+      const dayNum = dateObj.getDate();
+      const thaiMonth = THAI_MONTH_NAMES[dateObj.getMonth()];
+      const thaiYear = dateObj.getFullYear() + 543;
+      dateStr = `วัน${thaiDay}ที่ ${dayNum} ${thaiMonth} ${thaiYear}`;
+    }
+    setSelectedCourseForDetail({
+      ...course,
+      dateStr: dateStr || (course.day?.startsWith('วัน') ? course.day : `วัน${course.day}`)
+    });
+    setIsDetailModalOpen(true);
+  };"""
+
+new_modal_handler = """  // Open Course Detail Modal (Modal 1)
+  const handleOpenDetailModal = (course) => {
+    if (!course || course.isEmpty) return;
+    setSelectedCourseForDetail(course);
+    setIsDetailModalOpen(true);
+  };"""
+content = content.replace(old_modal_handler, new_modal_handler)
+
+# 5. Restore handleSaveAddSchedule dayEn and dayIndex
+day_save_old = """      dayEn:
+        addFormData.day === 'อาทิตย์'
+          ? 'Sunday'
+          : addFormData.day === 'จันทร์'
+          ? 'Monday'
+          : addFormData.day === 'อังคาร'
+          ? 'Tuesday'
+          : addFormData.day === 'พุธ'
+          ? 'Wednesday'
+          : addFormData.day === 'พฤหัส'
+          ? 'Thursday'
+          : addFormData.day === 'ศุกร์'
+          ? 'Friday'
+          : 'Saturday',
+      dayIndex:
+        addFormData.day === 'อาทิตย์'
+          ? 0
+          : addFormData.day === 'จันทร์'
+          ? 1
+          : addFormData.day === 'อังคาร'
+          ? 2
+          : addFormData.day === 'พุธ'
+          ? 3
+          : addFormData.day === 'พฤหัส'
+          ? 4
+          : addFormData.day === 'ศุกร์'
+          ? 5
+          : 6,"""
+
+day_save_orig = """      dayEn:
+        addFormData.day === 'จันทร์'
+          ? 'Monday'
+          : addFormData.day === 'อังคาร'
+          ? 'Tuesday'
+          : addFormData.day === 'พุธ'
+          ? 'Wednesday'
+          : addFormData.day === 'พฤหัส'
+          ? 'Thursday'
+          : 'Friday',
+      dayIndex:
+        addFormData.day === 'จันทร์'
+          ? 1
+          : addFormData.day === 'อังคาร'
+          ? 2
+          : addFormData.day === 'พุธ'
+          ? 3
+          : addFormData.day === 'พฤหัส'
+          ? 4
+          : 5,"""
+content = content.replace(day_save_old, day_save_orig)
+
+# 6. Restore dropdowns (remove อาทิตย์ and เสาร์)
+dropdown_7days = """                    <select
+                      value={addFormData.day}
+                      onChange={(e) => setAddFormData({ ...addFormData, day: e.target.value })}
+                      required
+                      className="w-full px-3.5 py-2 text-[18px] bg-white border border-slate-200 rounded-xl text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-2xs cursor-pointer"
+                    >
+                      <option value="อาทิตย์">อาทิตย์</option>
+                      <option value="จันทร์">จันทร์</option>
+                      <option value="อังคาร">อังคาร</option>
+                      <option value="พุธ">พุธ</option>
+                      <option value="พฤหัส">พฤหัส</option>
+                      <option value="ศุกร์">ศุกร์</option>
+                      <option value="เสาร์">เสาร์</option>
+                    </select>"""
+
+dropdown_5days = """                    <select
+                      value={addFormData.day}
+                      onChange={(e) => setAddFormData({ ...addFormData, day: e.target.value })}
+                      required
+                      className="w-full px-3.5 py-2 text-[18px] bg-white border border-slate-200 rounded-xl text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-2xs cursor-pointer"
+                    >
+                      <option value="จันทร์">จันทร์</option>
+                      <option value="อังคาร">อังคาร</option>
+                      <option value="พุธ">พุธ</option>
+                      <option value="พฤหัส">พฤหัส</option>
+                      <option value="ศุกร์">ศุกร์</option>
+                    </select>"""
+content = content.replace(dropdown_7days, dropdown_5days)
+
+dropdown_edit_7days = """                    <select
+                      value={editFormData.day}
+                      onChange={(e) => setEditFormData({ ...editFormData, day: e.target.value })}
+                      required
+                      className="w-full px-3.5 py-2 text-[18px] bg-white border border-slate-200 rounded-xl text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-2xs cursor-pointer"
+                    >
+                      <option value="อาทิตย์">อาทิตย์</option>
+                      <option value="จันทร์">จันทร์</option>
+                      <option value="อังคาร">อังคาร</option>
+                      <option value="พุธ">พุธ</option>
+                      <option value="พฤหัส">พฤหัส</option>
+                      <option value="ศุกร์">ศุกร์</option>
+                      <option value="เสาร์">เสาร์</option>
+                    </select>"""
+
+dropdown_edit_5days = """                    <select
+                      value={editFormData.day}
+                      onChange={(e) => setEditFormData({ ...editFormData, day: e.target.value })}
+                      required
+                      className="w-full px-3.5 py-2 text-[18px] bg-white border border-slate-200 rounded-xl text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-2xs cursor-pointer"
+                    >
+                      <option value="จันทร์">จันทร์</option>
+                      <option value="อังคาร">อังคาร</option>
+                      <option value="พุธ">พุธ</option>
+                      <option value="พฤหัส">พฤหัส</option>
+                      <option value="ศุกร์">ศุกร์</option>
+                    </select>"""
+content = content.replace(dropdown_edit_7days, dropdown_edit_5days)
+
+# 7. Restore Modal 1 Details & Footer
+detail_fields_current = """                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">วันเรียน:</span>
+                  <span className="font-bold text-slate-800">
+                    {selectedCourseForDetail.dateStr || (selectedCourseForDetail.day?.startsWith('วัน') ? selectedCourseForDetail.day : `วัน${selectedCourseForDetail.day}`)}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">เวลาเรียน:</span>
+                  <span className="font-bold text-slate-800 font-mono">
+                    {selectedCourseForDetail.time}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">ห้องเรียน:</span>
+                  <span className="font-bold text-slate-800 flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                    {cleanRoom(selectedCourseForDetail.room) || 'ห้องบรรยาย'}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">กลุ่มเรียน:</span>
+                  <span className="font-bold text-slate-800">
+                    {selectedCourseForDetail.sec || 'Sec 1'}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">จำนวนผู้เรียน:</span>
+                  <span className="font-bold text-slate-800">
+                    {selectedCourseForDetail.enrolled || 40} / {selectedCourseForDetail.capacity || 45} คน
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">สถานะรายวิชา:</span>
+                  <span className={`font-bold ${selectedCourseForDetail.status === 'cancelled' ? 'text-rose-600' : 'text-emerald-700'}`}>
+                    {selectedCourseForDetail.status === 'cancelled' ? 'ยกเลิกการสอน' : 'เปิดสอนตามปกติ'}
+                  </span>
+                </div>"""
+
+detail_fields_orig = """                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">วันเรียน:</span>
+                  <span className="font-bold text-slate-800">
+                    {selectedCourseForDetail.day.startsWith('วัน') ? selectedCourseForDetail.day : `วัน${selectedCourseForDetail.day}`}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">เวลาเรียน:</span>
+                  <span className="font-bold text-slate-800 font-mono">
+                    {selectedCourseForDetail.time}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">ห้องเรียน:</span>
+                  <span className="font-bold text-slate-800 flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                    {cleanRoom(selectedCourseForDetail.room)}
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-slate-500 text-[16px] min-w-[55px]">กลุ่มเรียน:</span>
+                  <span className="font-bold text-slate-800">
+                    {selectedCourseForDetail.sec || 'Sec 1'}
+                  </span>
+                </div>"""
+content = content.replace(detail_fields_current, detail_fields_orig)
+
+detail_footer_current = """                <button
+                  type="button"
+                  onClick={() => setIsDetailModalOpen(false)}
+                  className="py-2 px-3.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 text-[16px] font-semibold transition-colors cursor-pointer"
+                >
+                  ปิด
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsDetailModalOpen(false);
+                    handleOpenEditModal(selectedCourseForDetail);
+                  }}
+                  className="py-2 px-3.5 rounded-xl border border-blue-600 bg-blue-600 hover:bg-blue-700 text-white text-[16px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                >
+                  <Edit3 className="w-4 h-4" />
+                  <span>แก้ไขตารางเรียน</span>
+                </button>"""
+
+detail_footer_orig = """                <button
+                  type="button"
+                  onClick={() => {
+                    setIsDetailModalOpen(false);
+                    handleOpenEditModal(selectedCourseForDetail);
+                  }}
+                  className="py-2 px-3.5 rounded-xl border border-blue-600 bg-blue-600 hover:bg-blue-700 text-white text-[16px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                >
+                  <Edit3 className="w-4 h-4" />
+                  <span>แก้ไขตารางสอน</span>
+                </button>"""
+content = content.replace(detail_footer_current, detail_footer_orig)
+
+# 8. Restore manage-schedule content from scratch_orig_manage_schedule.txt
+with open('scratch_orig_manage_schedule.txt', 'r', encoding='utf-8') as f:
+    orig_schedule_jsx = f.read()
+
+start_marker = ") : activeMenu === 'manage-schedule' ? (\n"
+end_marker = "\n            ) : (\n              <AdminModules activeMenu={activeMenu}"
+
+s_pos = content.find(start_marker)
+e_pos = content.find(end_marker, s_pos)
+
+if s_pos != -1 and e_pos != -1:
+    content = content[:s_pos + len(start_marker)] + orig_schedule_jsx + content[e_pos:]
+    print("Restored manage-schedule section!")
+else:
+    print("Could not find manage-schedule markers:", s_pos, e_pos)
+
+with open('frontend/src/components/AdminSchedule.jsx', 'w', encoding='utf-8') as f:
+    f.write(content)
+
+print("Revert complete!")

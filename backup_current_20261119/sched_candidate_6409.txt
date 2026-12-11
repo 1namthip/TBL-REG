@@ -1,0 +1,24 @@
+import json
+
+log_path = r"C:\Users\narmthip yuangram\.gemini\antigravity\brain\52c00f7d-50f4-4c21-a359-d15836aea5b1\.system_generated\logs\transcript_full.jsonl"
+
+with open(log_path, 'r', encoding='utf-8') as f:
+    for line in f:
+        if 'const INITIAL_SCHEDULE = [' in line and 'DT-301' in line:
+            data = json.loads(line)
+            idx = data.get('step_index')
+            if 5800 <= idx <= 6140:
+                print(f"Found at step {idx}")
+                content = data.get('content', '')
+                if not content:
+                    for tc in data.get('tool_calls', []):
+                        content = tc.get('args', {}).get('Content', '')
+                # let's see if content has INITIAL_SCHEDULE
+                p1 = content.find("const INITIAL_SCHEDULE = [")
+                p2 = content.find("const INITIAL_EMPLOYEES = [", p1)
+                if p1 != -1 and p2 != -1:
+                    sched_and_exams = content[p1:p2]
+                    print("Found sched_and_exams length:", len(sched_and_exams))
+                    with open('orig_sched_and_exams.txt', 'w', encoding='utf-8') as out:
+                        out.write(sched_and_exams)
+                    break
